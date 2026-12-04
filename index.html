@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinWise | Personal Finance & Investment</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#071b19;
+  --navy2:#0c2823;
+  --green:#0d4938;
+  --green2:#176b50;
+  --gold:#d9b66f;
+  --cream:#f5f2e9;
+  --muted:#b9c7bf;
+}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:'DM Sans',sans-serif}
+h1,h2,h3,.brand{font-family:'Playfair Display',serif}
+.navbar{background:rgba(7,27,25,.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,182,111,.2)}
+.navbar-brand{font-family:'Playfair Display',serif;font-size:27px;color:var(--gold)!important;font-weight:bold}
+.nav-link{color:#e8eee9!important;font-size:13px;margin:0 5px}
+.nav-link:hover{color:var(--gold)!important}
+.btn-gold{background:var(--gold);color:#10241e;border:0;padding:12px 25px;border-radius:30px;font-weight:700}
+.btn-gold:hover{background:#f0d49a;color:#10241e;transform:translateY(-2px)}
+.btn-outline-gold{border:1px solid var(--gold);color:var(--gold);border-radius:30px;padding:11px 24px}
+.btn-outline-gold:hover{background:var(--gold);color:var(--navy)}
+section{padding:100px 0;scroll-margin-top:75px}
+.hero{min-height:90vh;display:flex;align-items:center;background:radial-gradient(circle at 80% 40%,#174b3b 0,transparent 38%),linear-gradient(120deg,#071b19,#102f27)}
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.12}
+.gold{color:var(--gold)}
+.section-title{font-size:clamp(32px,4vw,48px);margin-bottom:15px}
+.section-sub{color:var(--muted);max-width:650px;margin:0 auto 45px}
+.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:12px;font-weight:700}
+.hero-card,.feature-card,.info-card,.calculator-card,.contact-card{background:linear-gradient(145deg,#12372e,#0b2621);border:1px solid rgba(217,182,111,.2);border-radius:22px;padding:28px;height:100%;transition:.35s}
+.feature-card:hover,.info-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 15px 35px #0004}
+.icon-box{height:55px;width:55px;border-radius:16px;background:#d9b66f18;color:var(--gold);display:grid;place-items:center;font-size:25px;margin-bottom:20px}
+.muted{color:var(--muted);line-height:1.8}
+.stat{font-size:35px;color:var(--gold);font-family:'Playfair Display',serif}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px 0}
+.carousel-area{height:390px;position:relative;perspective:1000px;margin:25px auto;max-width:850px}
+.carousel-3d{height:100%;width:100%;position:relative;transform-style:preserve-3d;transition:transform .8s}
+.carousel-card{position:absolute;left:50%;top:50%;width:230px;height:290px;margin-left:-115px;margin-top:-145px;border-radius:22px;border:1px solid #d9b66f88;background:linear-gradient(145deg,#1b5944,#0b2822);padding:25px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 20px 40px #0005;backface-visibility:hidden}
+.carousel-card i{font-size:50px;color:var(--gold);margin-bottom:20px}
+.carousel-card h3{font-size:25px}
+.carousel-controls{display:flex;justify-content:center;gap:20px}
+.carousel-controls button{width:45px;height:45px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:20px}
+.carousel-controls button:hover{background:var(--gold);color:var(--navy)}
+.form-control,.form-select{background:#071f1b;color:white;border:1px solid #466458;border-radius:10px;padding:12px}
+.form-control:focus,.form-select:focus{background:#071f1b;color:white;border-color:var(--gold);box-shadow:0 0 0 .2rem #d9b66f22}
+.form-control::placeholder{color:#91a49a}
+.form-label{color:#d9e2dc}
+.result{background:#071e19;border:1px solid #b99655;border-radius:15px;padding:20px;margin-top:20px}
+.result h3{color:var(--gold)}
+.range-value{color:var(--gold);font-weight:700}
+.form-range::-webkit-slider-thumb{background:var(--gold)}
+.accordion-item{background:#0c2923;color:white;border:1px solid #345448}
+.accordion-button{background:#10362b;color:white;font-weight:600}
+.accordion-button:not(.collapsed){background:#174936;color:var(--gold);box-shadow:none}
+.accordion-button:focus{box-shadow:none}
+.accordion-body{color:var(--muted);line-height:1.8}
+footer{background:#041411;padding:45px 0;border-top:1px solid #d9b66f33}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(30px);transition:all .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.back-top{position:fixed;bottom:25px;right:25px;background:var(--gold);color:#071b19;border:0;border-radius:50%;width:45px;height:45px;font-size:20px;display:none;z-index:999}
+@media(max-width:768px){
+ section{padding:75px 0}
+ .hero{min-height:auto;padding:100px 0 70px}
+ .carousel-area{height:340px}
+ .carousel-card{width:190px;height:255px;margin-left:-95px;margin-top:-127px}
+ .carousel-card h3{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="#home">Fin<span class="text-white">Wise.</span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="nav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="#budget">Budget</a></li>
+<li class="nav-item"><a class="nav-link" href="#goals">Goals</a></li>
+<li class="nav-item"><a class="nav-link" href="#investing">Investing</a></li>
+<li class="nav-item"><a class="nav-link" href="#calculator">Calculator</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- 1. HOME -->
+<section class="hero" id="home">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-7 reveal">
+<p class="eyebrow">Your journey to financial freedom</p>
+<h1>Build wealth.<br><span class="gold">Live wisely.</span></h1>
+<p class="muted fs-5 mt-4 mb-4">Take control of your money, develop smarter financial habits and explore the world of investing with FinWise.</p>
+<a href="#services" class="btn btn-gold me-2">Explore FinWise <i class="bi bi-arrow-right"></i></a>
+<a href="#about" class="btn btn-outline-gold">Discover More</a>
+<div class="row mt-5 g-3">
+<div class="col-4"><div class="stat">01</div><small class="muted">Plan</small></div>
+<div class="col-4"><div class="stat">02</div><small class="muted">Save</small></div>
+<div class="col-4"><div class="stat">03</div><small class="muted">Grow</small></div>
+</div>
+</div>
+<div class="col-lg-5 reveal">
+<div class="hero-card">
+<div class="d-flex justify-content-between align-items-center">
+<span class="eyebrow">Financial overview</span>
+<i class="bi bi-wallet2 gold fs-3"></i>
+</div>
+<p class="muted mt-4 mb-1">Your financial future starts here</p>
+<h2 class="display-5 gold">Think Smart.</h2>
+<div class="divider"></div>
+<div class="d-flex justify-content-between mb-3"><span class="muted">Budget planning</span><i class="bi bi-check-circle gold"></i></div>
+<div class="d-flex justify-content-between mb-3"><span class="muted">Investment learning</span><i class="bi bi-check-circle gold"></i></div>
+<div class="d-flex justify-content-between"><span class="muted">Financial goal setting</span><i class="bi bi-check-circle gold"></i></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 2. ABOUT -->
+<section id="about">
+<div class="container">
+<div class="row align-items-center g-5">
+<div class="col-lg-6 reveal">
+<p class="eyebrow">About FinWise</p>
+<h2 class="section-title">Make your money work <span class="gold">smarter.</span></h2>
+<p class="muted">FinWise is a personal finance education platform designed to make money management easier to understand. We believe that financial knowledge can help people make more confident decisions.</p>
+<p class="muted">From everyday budgeting to understanding investment options, FinWise brings useful financial concepts together in one simple place.</p>
+<a href="#contact" class="btn btn-outline-gold mt-3">Get in Touch</a>
+</div>
+<div class="col-lg-6 reveal">
+<div class="row g-3">
+<div class="col-6"><div class="info-card"><div class="icon-box"><i class="bi bi-piggy-bank"></i></div><h4>Save Better</h4><p class="muted mb-0">Build consistent saving habits.</p></div></div>
+<div class="col-6"><div class="info-card"><div class="icon-box"><i class="bi bi-graph-up-arrow"></i></div><h4>Learn Investing</h4><p class="muted mb-0">Understand different asset classes.</p></div></div>
+<div class="col-6"><div class="info-card"><div class="icon-box"><i class="bi bi-bullseye"></i></div><h4>Set Goals</h4><p class="muted mb-0">Create a plan for your future.</p></div></div>
+<div class="col-6"><div class="info-card"><div class="icon-box"><i class="bi bi-lightbulb"></i></div><h4>Gain Knowledge</h4><p class="muted mb-0">Learn essential money concepts.</p></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3. SERVICES -->
+<section id="services" style="background:#0a211d">
+<div class="container">
+<div class="text-center reveal">
+<p class="eyebrow">What we offer</p>
+<h2 class="section-title">Explore Our <span class="gold">Services</span></h2>
+<p class="section-sub">Simple financial tools and educational resources to help you make informed decisions.</p>
+</div>
+<div class="row g-4">
+<div class="col-md-4 reveal"><div class="feature-card"><div class="icon-box"><i class="bi bi-wallet2"></i></div><h3>Budget Planning</h3><p class="muted">Understand your income and expenses, and create a balanced monthly budget.</p><a href="#budget" class="gold text-decoration-none">Explore Budget <i class="bi bi-arrow-right"></i></a></div></div>
+<div class="col-md-4 reveal"><div class="feature-card"><div class="icon-box"><i class="bi bi-bullseye"></i></div><h3>Goal Planning</h3><p class="muted">Break large financial goals into manageable monthly saving targets.</p><a href="#goals" class="gold text-decoration-none">Plan Your Goals <i class="bi bi-arrow-right"></i></a></div></div>
+<div class="col-md-4 reveal"><div class="feature-card"><div class="icon-box"><i class="bi bi-bar-chart-line"></i></div><h3>Investment Learning</h3><p class="muted">Explore stocks, mutual funds, bonds, fixed deposits and more.</p><a href="#investing" class="gold text-decoration-none">Learn Investing <i class="bi bi-arrow-right"></i></a></div></div>
+</div>
+</div>
+</section>
+
+<!-- 4. BUDGET -->
+<section id="budget">
+<div class="container">
+<div class="text-center reveal">
+<p class="eyebrow">Take control of your money</p>
+<h2 class="section-title">Monthly <span class="gold">Budget Planner</span></h2>
+<p class="section-sub">Enter your monthly income and expenses to see how much money remains.</p>
+</div>
+<div class="row justify-content-center">
+<div class="col-lg-8 reveal">
+<div class="calculator-card">
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Monthly Income (₹)</label><input type="number" id="income" class="form-control" placeholder="e.g. 30000" min="0"></div>
+<div class="col-md-6"><label class="form-label">Monthly Savings Target (₹)</label><input type="number" id="savingTarget" class="form-control" placeholder="e.g. 5000" min="0"></div>
+<div class="col-md-6"><label class="form-label">Rent / Housing (₹)</label><input type="number" id="rent" class="form-control" placeholder="0" min="0"></div>
+<div class="col-md-6"><label class="form-label">Food & Groceries (₹)</label><input type="number" id="food" class="form-control" placeholder="0" min="0"></div>
+<div class="col-md-6"><label class="form-label">Transport (₹)</label><input type="number" id="transport" class="form-control" placeholder="0" min="0"></div>
+<div class="col-md-6"><label class="form-label">Other Expenses (₹)</label><input type="number" id="other" class="form-control" placeholder="0" min="0"></div>
+</div>
+<button class="btn btn-gold mt-4" onclick="calculateBudget()">Calculate Budget</button>
+<div id="budgetResult" class="result" style="display:none"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5. GOALS -->
+<section id="goals" style="background:#0a211d">
+<div class="container">
+<div class="text-center reveal">
+<p class="eyebrow">Plan your future</p>
+<h2 class="section-title">Set Your Financial <span class="gold">Goals</span></h2>
+<p class="section-sub">Use this simple tool to estimate how much you need to save every month.</p>
+</div>
+<div class="row justify-content-center">
+<div class="col-lg-7 reveal">
+<div class="calculator-card">
+<label class="form-label">Your Financial Goal (₹)</label>
+<input type="number" class="form-control mb-3" id="goalAmount" placeholder="Example: 100000" min="1">
+<label class="form-label">Time to Achieve Goal (Months)</label>
+<input type="range" class="form-range" id="goalMonths" min="1" max="120" value="12" oninput="document.getElementById('monthValue').textContent=this.value">
+<p class="range-value"><span id="monthValue">12</span> months</p>
+<button class="btn btn-gold mt-3" onclick="calculateGoal()">Calculate Monthly Savings</button>
+<div id="goalResult" class="result" style="display:none"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 6. INVESTING -->
+<section id="investing">
+<div class="container">
+<div class="text-center reveal">
+<p class="eyebrow">Grow your knowledge</p>
+<h2 class="section-title">Explore the World of <span class="gold">Investing</span></h2>
+<p class="section-sub">Discover some common investment options and learn how they work.</p>
+</div>
+
+<div class="carousel-area reveal">
+<div class="carousel-3d" id="investmentCarousel">
+<div class="carousel-card"><i class="bi bi-graph-up-arrow"></i><h3>Equities</h3><p class="muted">Ownership in a company through shares.</p></div>
+<div class="carousel-card"><i class="bi bi-collection"></i><h3>Mutual Funds</h3><p class="muted">Pooled investments managed by professionals.</p></div>
+<div class="carousel-card"><i class="bi bi-bank"></i><h3>Fixed Deposits</h3><p class="muted">Deposits that offer a stated interest rate.</p></div>
+<div class="carousel-card"><i class="bi bi-gem"></i><h3>Gold</h3><p class="muted">A precious metal used as an asset.</p></div>
+<div class="carousel-card"><i class="bi bi-file-earmark-text"></i><h3>Bonds</h3><p class="muted">Debt instruments issued by organisations.</p></div>
+</div>
+</div>
+<div class="carousel-controls mb-5">
+<button onclick="moveInvestment(-1)" aria-label="Previous"><i class="bi bi-arrow-left"></i></button>
+<button onclick="moveInvestment(1)" aria-label="Next"><i class="bi bi-arrow-right"></i></button>
+</div>
+
+<div class="row g-4">
+<div class="col-md-4 reveal"><div class="feature-card"><div class="icon-box"><i class="bi bi-speedometer2"></i></div><h3>Risk & Return</h3><p class="muted">Investment options have different levels of risk and potential returns. Higher potential returns often involve higher risk.</p></div></div>
+<div class="col-md-4 reveal"><div class="feature-card"><div class="icon-box"><i class="bi bi-diagram-3"></i></div><h3>Diversification</h3><p class="muted">Spreading investments across different asset types can help reduce dependence on a single investment.</p></div></div>
+<div class="col-md-4 reveal"><div class="feature-card"><div class="icon-box"><i class="bi bi-hourglass-split"></i></div><h3>Time Horizon</h3><p class="muted">The time you can keep money invested is an important part of understanding investment choices.</p></div></div>
+</div>
+
+<div class="divider"></div>
+<h3 class="text-center mb-4">Investment Learning FAQ</h3>
+<div class="accordion reveal" id="faq">
+<div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#q1">What is investing?</button></h2><div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Investing means putting money into assets with the aim of growing its value over time. Returns are not guaranteed and investments can lose value.</div></div></div>
+<div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q2">What is a mutual fund?</button></h2><div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">A mutual fund pools money from multiple investors and invests it in a portfolio of securities according to its stated objective.</div></div></div>
+<div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q3">Why is diversification important?</button></h2><div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Diversification spreads exposure across investments. It may help manage risk, but it does not eliminate the possibility of losses.</div></div></div>
+<div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q4">Are returns guaranteed?</button></h2><div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">No. Market-linked investment returns are uncertain. Always understand the risks and terms before investing.</div></div></div>
+</div>
+</div>
+</section>
+
+<!-- 7. CALCULATOR -->
+<section id="calculator" style="background:#0a211d">
+<div class="container">
+<div class="text-center reveal">
+<p class="eyebrow">Explore your possibilities</p>
+<h2 class="section-title">Investment Growth <span class="gold">Calculator</span></h2>
+<p class="section-sub">Estimate the future value of a monthly investment using an assumed annual return.</p>
+</div>
+<div class="row justify-content-center">
+<div class="col-lg-8 reveal">
+<div class="calculator-card">
+<label class="form-label">Monthly Investment (₹)</label>
+<input type="range" class="form-range" id="monthlyInvestment" min="500" max="50000" step="500" value="5000" oninput="updateInvestmentLabels()">
+<p class="range-value">₹<span id="investmentValue">5,000</span></p>
+
+<label class="form-label mt-3">Expected Annual Return (%)</label>
+<input type="range" class="form-range" id="annualReturn" min="1" max="20" value="10" oninput="updateInvestmentLabels()">
+<p class="range-value"><span id="returnValue">10</span>%</p>
+
+<label class="form-label mt-3">Investment Period (Years)</label>
+<input type="range" class="form-range" id="years" min="1" max="40" value="10" oninput="updateInvestmentLabels()">
+<p class="range-value"><span id="yearsValue">10</span> years</p>
+
+<button class="btn btn-gold mt-3" onclick="calculateInvestment()">Calculate Growth</button>
+<div id="investmentResult" class="result" style="display:none"></div>
+<p class="muted small mt-3">Illustrative estimate only. Actual investment returns vary and are not guaranteed. This calculator does not account for taxes, fees or inflation.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 8. CONTACT -->
+<section id="contact">
+<div class="container">
+<div class="text-center reveal">
+<p class="eyebrow">Let's connect</p>
+<h2 class="section-title">Get in <span class="gold">Touch</span></h2>
+<p class="section-sub">Have a question or suggestion? Send us a message.</p>
+</div>
+<div class="row justify-content-center">
+<div class="col-lg-7 reveal">
+<div class="contact-card">
+<form id="contactForm">
+<div class="mb-3"><label class="form-label">Your Name</label><input class="form-control" id="contactName" type="text" placeholder="Enter your name" required></div>
+<div class="mb-3"><label class="form-label">Email Address</label><input class="form-control" id="contactEmail" type="email" placeholder="Enter your email" required></div>
+<div class="mb-3"><label class="form-label">Subject</label><input class="form-control" id="contactSubject" type="text" placeholder="Enter subject" required></div>
+<div class="mb-3"><label class="form-label">Your Message</label><textarea class="form-control" id="contactMessage" rows="5" placeholder="Write your message..." required></textarea></div>
+<button class="btn btn-gold" type="submit">Send Message <i class="bi bi-send"></i></button>
+<p class="muted small mt-3 mb-0">This demo opens your default email application to send the message.</p>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-lg-5">
+<a href="#home" class="navbar-brand">FinWise.</a>
+<p class="muted mt-3">Making personal finance easier to understand. Learn, plan and build better financial habits.</p>
+</div>
+<div class="col-lg-3 col-6">
+<h5 class="gold">Quick Links</h5>
+<p><a href="#about">About Us</a></p>
+<p><a href="#services">Services</a></p>
+<p><a href="#investing">Investing</a></p>
+</div>
+<div class="col-lg-4 col-6">
+<h5 class="gold">Explore</h5>
+<p><a href="#budget">Budget Planner</a></p>
+<p><a href="#goals">Financial Goals</a></p>
+<p><a href="#calculator">Calculator</a></p>
+</div>
+</div>
+<div class="divider"></div>
+<p class="muted text-center small mb-0">© 2026 FinWise. All Rights Reserved. | Educational purposes only. Not financial advice.</p>
+</div>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function numberValue(id){
+  return Math.max(0,Number(document.getElementById(id).value)||0);
+}
+
+function calculateBudget(){
+  const income=numberValue('income');
+  const target=numberValue('savingTarget');
+  const expenses=numberValue('rent')+numberValue('food')+numberValue('transport')+numberValue('other');
+  const balance=income-expenses;
+  const result=document.getElementById('budgetResult');
+  result.style.display='block';
+
+  if(income<=0){
+    result.innerHTML='<h3>Enter your income</h3><p class="muted mb-0">Please enter a valid monthly income.</p>';
+    return;
+  }
+
+  result.innerHTML=`
+    <h3>Monthly Budget Summary</h3>
+    <p class="muted">Total Income: <strong class="text-white">₹${income.toLocaleString('en-IN')}</strong></p>
+    <p class="muted">Total Expenses: <strong class="text-white">₹${expenses.toLocaleString('en-IN')}</strong></p>
+    <p class="muted">Remaining Balance: <strong class="${balance>=0?'text-success':'text-danger'}">₹${balance.toLocaleString('en-IN')}</strong></p>
+    <p class="muted mb-0">${balance<0?'Your expenses exceed your income. Review your spending.':balance>=target?'You have met your savings target based on these entries.':'You have ₹'+(target-balance).toLocaleString('en-IN')+' more to save to reach your target.'}</p>`;
+}
+
+function calculateGoal(){
+  const amount=numberValue('goalAmount');
+  const months=Number(document.getElementById('goalMonths').value);
+  const result=document.getElementById('goalResult');
+  result.style.display='block';
+
+  if(amount<=0){
+    result.innerHTML='<h3>Enter a goal amount</h3><p class="muted mb-0">Please enter a valid amount.</p>';
+    return;
+  }
+
+  const monthly=amount/months;
+  result.innerHTML=`<h3>Your Monthly Savings Target</h3><p class="display-6 gold">₹${monthly.toLocaleString('en-IN',{maximumFractionDigits:2})}</p><p class="muted mb-0">Save this amount every month for ${months} months to reach your goal of ₹${amount.toLocaleString('en-IN')}, assuming no interest or investment returns.</p>`;
+}
+
+function updateInvestmentLabels(){
+  const amount=Number(document.getElementById('monthlyInvestment').value);
+  const rate=Number(document.getElementById('annualReturn').value);
+  const years=Number(document.getElementById('years').value);
+
+  document.getElementById('investmentValue').textContent=amount.toLocaleString('en-IN');
+  document.getElementById('returnValue').textContent=rate;
+  document.getElementById('yearsValue').textContent=years;
+}
+
+function calculateInvestment(){
+  const monthly=Number(document.getElementById('monthlyInvestment').value);
+  const annual=Number(document.getElementById('annualReturn').value)/100;
+  const years=Number(document.getElementById('years').value);
+  const months=years*12;
+  const rate=annual/12;
+  const invested=monthly*months;
+  const future=rate===0?invested:monthly*((Math.pow(1+rate,months)-1)/rate)*(1+rate);
+  const gains=future-invested;
+
+  const result=document.getElementById('investmentResult');
+  result.style.display='block';
+  result.innerHTML=`
+    <h3>Estimated Investment Value</h3>
+    <p class="display-5 gold">₹${Math.round(future).toLocaleString('en-IN')}</p>
+    <p class="muted">Total amount invested: <strong class="text-white">₹${invested.toLocaleString('en-IN')}</strong></p>
+    <p class="muted mb-0">Illustrative estimated growth: <strong class="text-white">₹${Math.round(gains).toLocaleString('en-IN')}</strong></p>`;
+}
+
+let carouselIndex=0;
+const carousel=document.getElementById('investmentCarousel');
+const cards=carousel.querySelectorAll('.carousel-card');
+const totalCards=cards.length;
+
+function renderCarousel(){
+  const angle=360/totalCards;
+  const radius=window.innerWidth<600?220:300;
+  cards.forEach((card,index)=>{
+    const rotation=angle*index;
+    card.style.transform=`rotateY(${rotation}deg) translateZ(${radius}px)`;
+  });
+  carousel.style.transform=`rotateY(${-carouselIndex*angle}deg)`;
+}
+
+function moveInvestment(direction){
+  carouselIndex=(carouselIndex+direction+totalCards)%totalCards;
+  renderCarousel();
+}
+
+window.addEventListener('resize',renderCarousel);
+renderCarousel();
+updateInvestmentLabels();
+
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(element=>revealObserver.observe(element));
+
+const backTop=document.getElementById('backTop');
+window.addEventListener('scroll',()=>{
+  backTop.style.display=window.scrollY>400?'block':'none';
+});
+
+document.getElementById('contactForm').addEventListener('submit',function(event){
+  event.preventDefault();
+  const name=document.getElementById('contactName').value.trim();
+  const email=document.getElementById('contactEmail').value.trim();
+  const subject=document.getElementById('contactSubject').value.trim();
+  const message=document.getElementById('contactMessage').value.trim();
+
+  const body=`Name: ${name}\nEmail: ${email}\n\n${message}`;
+  window.location.href=`mailto:hello@finwise.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
